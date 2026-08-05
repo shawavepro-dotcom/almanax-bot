@@ -94,15 +94,23 @@ async def daily_task():
         await channel.send("⚠️ Impossible de trouver les données Almanax pour aujourd'hui.")
 
 # -----------------------------
-# ÉVÉNEMENT : BOT PRÊT
+# SCHEDULER (créé une seule fois)
 # -----------------------------
+paris_tz = pytz.timezone("Europe/Paris")
+scheduler = AsyncIOScheduler(timezone=paris_tz)
+
 @bot.event
 async def on_ready():
     print(f"Bot connecté en tant que {bot.user}")
 
-    scheduler = AsyncIOScheduler(timezone="Europe/Paris")
-    scheduler.add_job(daily_task, CronTrigger(hour=6, minute=0))
-    scheduler.start()
+    # Empêche de recréer le scheduler à chaque reconnexion
+    if not scheduler.running:
+        scheduler.add_job(
+            daily_task,
+            CronTrigger(hour=6, minute=0, timezone=paris_tz)
+        )
+        scheduler.start()
+        print("Scheduler démarré !")
 
 # -----------------------------
 # LANCEMENT DU BOT
