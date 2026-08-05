@@ -15,6 +15,8 @@ CHANNEL_ID = 1534204656509653152
 EXCEL_FILE = "Almanax_Dofus_Calendrier_Complet_2.xlsx"
 
 intents = discord.Intents.default()
+intents.message_content = True
+
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.command()
