@@ -22,6 +22,11 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 @bot.command()
 async def test(ctx):
     await ctx.send("Le bot fonctionne ! 🚀")
+    
+@bot.command()
+async def almanax(ctx):
+    """Envoie l'Almanax du jour immédiatement."""
+    await daily_task()
 # -----------------------------
 # FONCTION : LIRE LE FICHIER EXCEL
 # -----------------------------
