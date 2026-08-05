@@ -17,6 +17,9 @@ EXCEL_FILE = "Almanax_Dofus_Calendrier_Complet_2.xlsx"
 intents = discord.Intents.default()
 bot = commands.Bot(command_prefix="!", intents=intents)
 
+@bot.command()
+async def test(ctx):
+    await ctx.send("Le bot fonctionne ! 🚀")
 # -----------------------------
 # FONCTION : LIRE LE FICHIER EXCEL
 # -----------------------------
