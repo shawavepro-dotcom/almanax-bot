@@ -1,0 +1,5 @@
+discord.py
+pandas
+openpyxl
+apscheduler
+pytz
