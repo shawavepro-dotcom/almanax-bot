@@ -84,7 +84,7 @@ def get_today_almanax():
     return message
 
 # -----------------------------
-# TÂCHE QUOTIDIENNE À 06H00
+# TÂCHE QUOTIDIENNE À 00H01
 # -----------------------------
 async def daily_task():
     channel = bot.get_channel(CHANNEL_ID)
@@ -112,7 +112,7 @@ async def on_ready():
     if not scheduler.running:
         scheduler.add_job(
             daily_task,
-            CronTrigger(hour=6, minute=0, timezone=paris_tz)
+            CronTrigger(hour=0, minute=1, timezone=paris_tz)
         )
         scheduler.start()
         print("Scheduler démarré !")
